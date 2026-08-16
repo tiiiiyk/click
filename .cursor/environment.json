@@ -1,0 +1,4 @@
+{
+  "install": "python3 --version && test -f index.html && test -f script.js && test -f styles.css",
+  "start": "if curl -sf http://127.0.0.1:8000/ >/dev/null; then echo 'static server already running'; exit 0; fi; python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/click-static.log 2>&1 & echo $! >/tmp/click-static.pid; for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do curl -sf http://127.0.0.1:8000/ >/dev/null && echo 'static server ready on :8000' && exit 0; sleep 0.5; done; echo 'static server failed to start'; cat /tmp/click-static.log; exit 1"
+}
